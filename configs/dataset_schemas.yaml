@@ -1,0 +1,52 @@
+datasets:
+  give_me_some_credit:
+    name: "Give Me Some Credit"
+    task_type: "binary_classification"
+    primary_metric: "roc_auc"
+    target_column: "SeriousDlqin2yrs"
+    drop_columns:
+      - "Unnamed: 0"
+    description: >
+      消费信贷违约风险预测：根据借款人的信用额度使用率、历史逾期次数、
+      负债率、月收入与家庭抚养人数，预测其未来 2 年内是否发生 90 天及以上严重违约。
+    features:
+      RevolvingUtilizationOfUnsecuredLines:
+        dtype: "float"
+        meaning: "无担保循环信用额度使用率（信用卡及个人信用额度余额 / 授信总额度）"
+        domain_notes: "正常多在 0~1 之间，>1 表示超额透支或异常极值；越高通常说明短期资金链越紧。"
+      age:
+        dtype: "int"
+        meaning: "借款人年龄（岁）"
+        domain_notes: "数据中存在极少数 age=0 的异常值。"
+      NumberOfTime30-59DaysPastDueNotWorse:
+        dtype: "int"
+        meaning: "过去 2 年内发生 30-59 天轻度逾期的次数"
+        domain_notes: "原始数据含 96、98 两个特殊占位编码，不能直接按真实逾期 98 次理解。"
+      DebtRatio:
+        dtype: "float"
+        meaning: "月度偿债比率（每月债务与生活支出 / 月总收入）"
+        domain_notes: "当 MonthlyIncome 缺失时，该列常变成绝对债务金额而非比率，会出现极大值。"
+      MonthlyIncome:
+        dtype: "float"
+        meaning: "借款人月收入"
+        domain_notes: "约 20% 缺失；缺失本身可能带有风险区分度。"
+      NumberOfOpenCreditLinesAndLoans:
+        dtype: "int"
+        meaning: "当前未结清的贷款与信用卡账户总数"
+        domain_notes: "反映总体信用活跃度/多头借贷；减去房贷数后可得非抵押信用账户数。"
+      NumberOfTimes90DaysLate:
+        dtype: "int"
+        meaning: "过去 2 年内发生 90 天及以上严重逾期的次数"
+        domain_notes: "强风险信号；同样含 96、98 特殊占位编码。"
+      NumberRealEstateLoansOrLines:
+        dtype: "int"
+        meaning: "抵押贷款及房地产相关信用账户数量"
+        domain_notes: "有房产抵押贷款通常与纯无担保多头借贷的风险画像不同。"
+      NumberOfTime60-89DaysPastDueNotWorse:
+        dtype: "int"
+        meaning: "过去 2 年内发生 60-89 天中度逾期的次数"
+        domain_notes: "同样含 96、98 特殊占位编码；可与轻度/重度逾期组合看违约严重程度。"
+      NumberOfDependents:
+        dtype: "float"
+        meaning: "家庭抚养人数（不含本人）"
+        domain_notes: "少量缺失；结合月收入可刻画家庭人均收入与支出压力。"

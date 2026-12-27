@@ -1,0 +1,34 @@
+[
+  {
+    "arm": "Raw Baseline",
+    "added_features": 0,
+    "dev_cv_auc": 0.623,
+    "holdout_test_auc": 0.6332,
+    "cv_test_gap": -0.0103,
+    "accepted_names": []
+  },
+  {
+    "arm": "Naive Greedy Agent (No Stat Gate)",
+    "added_features": 4,
+    "dev_cv_auc": 0.7477,
+    "holdout_test_auc": 0.7708,
+    "cv_test_gap": -0.0232,
+    "accepted_names": [
+      "clean_delinquency_severity",
+      "clipped_log_utilization",
+      "log_per_capita_income",
+      "unsecured_credit_lines"
+    ]
+  },
+  {
+    "arm": "Full Agent (AST + Wilcoxon Stat Gate)",
+    "added_features": 2,
+    "dev_cv_auc": 0.7456,
+    "holdout_test_auc": 0.7862,
+    "cv_test_gap": -0.0406,
+    "accepted_names": [
+      "clean_delinquency_severity",
+      "log_per_capita_income"
+    ]
+  }
+]

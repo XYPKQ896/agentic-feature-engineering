@@ -1,0 +1,70 @@
+{
+  "baseline_auc": 0.623324,
+  "final_auc": 0.745707,
+  "accepted_features": [
+    "clean_delinquency_severity",
+    "log_per_capita_income"
+  ],
+  "history": [
+    {
+      "round_id": 1,
+      "feature_name": "clean_delinquency_severity",
+      "hypothesis": "清洗 96/98 异常编码并按 1/2/3 加权合成历史违约严重度积分",
+      "outcome": "accepted",
+      "retries_used": 0,
+      "mean_gain": 0.118671,
+      "p_value": 3.1e-05,
+      "win_rate": 1.0,
+      "perm_importance": 0.145572,
+      "reason": "Passed sandbox & statistical gate"
+    },
+    {
+      "round_id": 2,
+      "feature_name": "clipped_log_utilization",
+      "hypothesis": "针对误报难例中额度使用率极值(2.65)，做 1.5 截断+对数压缩，消除极端值放大效应",
+      "outcome": "rejected_stat_gate",
+      "retries_used": 1,
+      "mean_gain": 0.003182,
+      "p_value": 0.227142,
+      "win_rate": 0.6667,
+      "perm_importance": 0.029354,
+      "reason": "Not statistically significant (Wilcoxon p=0.2271 >= 0.05); Low fold win rate (10/15 = 66.7% < 70%)"
+    },
+    {
+      "round_id": 3,
+      "feature_name": "annual_income_linear_clone",
+      "hypothesis": "尝试将月收入乘 12 得到年收入（预期被共线性门控拦截）",
+      "outcome": "rejected_sandbox",
+      "retries_used": 0,
+      "mean_gain": null,
+      "p_value": null,
+      "win_rate": null,
+      "perm_importance": null,
+      "reason": "[quality] Redundant with existing feature 'MonthlyIncome' (|r|=1.0000 > 0.98)"
+    },
+    {
+      "round_id": 4,
+      "feature_name": "log_per_capita_income",
+      "hypothesis": "用训练集收入中位数填补缺失后计算家庭人均月收入对数，衡量实际还款余力",
+      "outcome": "accepted",
+      "retries_used": 0,
+      "mean_gain": 0.003712,
+      "p_value": 0.02063,
+      "win_rate": 0.7333,
+      "perm_importance": 0.006892,
+      "reason": "Passed sandbox & statistical gate"
+    },
+    {
+      "round_id": 5,
+      "feature_name": "unsecured_credit_lines",
+      "hypothesis": "从总信用账户减去房产抵押贷款数，分离高风险无担保多头借贷账户数",
+      "outcome": "rejected_stat_gate",
+      "retries_used": 0,
+      "mean_gain": 0.000459,
+      "p_value": 0.15155,
+      "win_rate": 0.6,
+      "perm_importance": 0.004486,
+      "reason": "Mean gain too small (+0.000459 < 0.000500); Not statistically significant (Wilcoxon p=0.1516 >= 0.05); Low fold win rate (9/15 = 60.0% < 70%)"
+    }
+  ]
+}

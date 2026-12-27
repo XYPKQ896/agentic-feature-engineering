@@ -1,0 +1,12 @@
+# Core engine (src/ and tests/) runs on Python 3.12+ standard library with ZERO external dependencies.
+# Install the optional packages below when scaling up to full Kaggle datasets with LightGBM + SHAP + LangGraph:
+
+pyyaml>=6.0
+pandas>=2.1
+numpy>=1.26
+scikit-learn>=1.4
+scipy>=1.12
+lightgbm>=4.3
+shap>=0.45
+langgraph>=0.2
+matplotlib>=3.8
